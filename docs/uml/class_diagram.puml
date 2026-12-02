@@ -1,0 +1,62 @@
+@startuml
+enum LoanType {
+  Annuity
+  Differentiated
+}
+
+enum DepositType {
+  Simple
+  CompoundMonthly
+}
+
+class LoanInput {
+  +double principal
+  +double annualRate
+  +int termMonths
+  +LoanType type
+}
+
+class PaymentRow {
+  +int month
+  +double payment
+  +double principalPart
+  +double interestPart
+  +double remainingBalance
+}
+
+class LoanResult {
+  +double firstMonthPayment
+  +double lastMonthPayment
+  +double totalPayment
+  +double totalOverpayment
+  +List<PaymentRow> schedule
+}
+
+class DepositInput {
+  +double initialAmount
+  +double annualRate
+  +int termMonths
+  +DepositType type
+}
+
+class DepositResult {
+  +double finalAmount
+  +double totalProfit
+  +double effectiveRate
+}
+
+class FinanceCalculator {
+  +{static} double roundMoney(double value)
+  +{static} void validateLoanInput(LoanInput input)
+  +{static} void validateDepositInput(DepositInput input)
+  +{static} LoanResult calculateLoan(LoanInput input)
+  +{static} DepositResult calculateDeposit(DepositInput input)
+  +{static} String generateScheduleCsv(LoanResult result)
+}
+
+LoanResult "1" *-- "1..*" PaymentRow
+FinanceCalculator ..> LoanInput
+FinanceCalculator ..> LoanResult
+FinanceCalculator ..> DepositInput
+FinanceCalculator ..> DepositResult
+@enduml

@@ -1,0 +1,4 @@
+Principal;AnnualRate;TermMonths;Type
+300000;12.0;12;annuity
+500000;15.5;24;differentiated
+100000;0.0;10;annuity
