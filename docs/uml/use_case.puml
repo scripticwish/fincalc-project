@@ -1,0 +1,23 @@
+@startuml
+left to right direction
+actor "Пользователь" as User
+actor "Файловая система\n(CSV)" as FS
+
+rectangle "Система FinCalc" {
+  usecase "Рассчитать кредит\n(аннуитет / дифф.)" as UC1
+  usecase "Рассчитать вклад\n(простой / сложный %)" as UC2
+  usecase "Валидация параметров" as UC3
+  usecase "Экспортировать график в CSV" as UC4
+  usecase "Загрузить сценарии из CSV" as UC5
+}
+
+User --> UC1
+User --> UC2
+User --> UC4
+User --> UC5
+
+UC1 ..> UC3 : <<include>>
+UC2 ..> UC3 : <<include>>
+UC4 --> FS
+UC5 --> FS
+@enduml

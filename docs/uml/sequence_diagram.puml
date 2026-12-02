@@ -1,0 +1,19 @@
+@startuml
+actor Пользователь as User
+participant "Flutter UI / CLI" as UI
+participant "FinanceCalculator\n(Core)" as Core
+
+User -> UI : Вводит сумму, ставку, срок и жмёт «Рассчитать»
+UI -> Core : calculateLoan(LoanInput)
+Core -> Core : validateLoanInput(input)
+
+alt Данные некорректны
+    Core --> UI : throw ArgumentError / invalid_argument
+    UI --> User : Показывает карточку с текстом ошибки
+else Данные корректны
+    Core -> Core : Цикл расчёта по месяцам (1..N)
+    Core -> Core : Корректировка остатка в последний месяц
+    Core --> UI : Возвращает LoanResult (итоги + график)
+    UI --> User : Отображает переплату и таблицу платежей
+end
+@enduml
