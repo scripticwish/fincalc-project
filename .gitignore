@@ -1,0 +1,20 @@
+# C++ / CMake build artifacts
+cpp_core/build/
+cpp_core/payment_schedule.csv
+*.exe
+*.obj
+*.o
+*.pdb
+
+# Flutter / Dart build artifacts
+flutter_app/.dart_tool/
+flutter_app/.packages
+flutter_app/build/
+flutter_app/.flutter-plugins
+flutter_app/.flutter-plugins-dependencies
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
